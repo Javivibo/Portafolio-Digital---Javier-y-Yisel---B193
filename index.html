@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Digital - Desarrollo de Contenidos Digitales</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #2c2c44;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #3a3a5a;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(180, 50, 255, 0.3);
+            min-height: 400px;
+        }
+
+        /* -------------------- CABECERA -------------------- */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(176, 96, 255, 0.3)), 
+                        url('banner.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 3rem 0; 
+            text-align: center;
+            border-bottom: 6px solid #b060ff;
+        }
+
+        header h1 { 
+            font-size: 3.5em; 
+            margin: 0; 
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.7); 
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+            margin: 5px 0;
+        }
+
+        /* -------------------- NAVEGACIÓN Y MENÚ DESPLEGABLE -------------------- */
+        nav {
+            background-color: #3a3a5a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #b060ff;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav ul li {
+            position: relative;
+            padding: 15px 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: #AEA8FF;
+            border-bottom: 2px solid #AEA8FF;
+        }
+
+        /* Estilos del Submenú (Dropdown) */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #3a3a5a;
+            border: 2px solid #b060ff;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.4);
+        }
+
+        .dropdown-menu li {
+            padding: 5px 10px;
+            text-align: center;
+        }
+
+        .dropdown-menu li a {
+            font-size: 0.95em;
+            font-weight: normal;
+            border-bottom: none !important;
+            display: block;
+        }
+
+        .dropdown-menu li a:hover, .dropdown-menu li a.active-sub {
+            color: #AEA8FF;
+            font-weight: bold;
+        }
+
+        nav ul li:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* -------------------- CONTROL DE SECCIONES -------------------- */
+        .content-section {
+            display: none; 
+        }
+
+        .content-section.active {
+            display: block; 
+        }
+
+        /* -------------------- ESTÉTICA DE TARJETAS Y GRID -------------------- */
+        .recursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .recurso-card {
+            background-color: #4a4a6e;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #9340d8;
+            transition: transform 0.3s ease;
+        }
+
+        .recurso-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .img-evidencia {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #b060ff;
+            margin-bottom: 15px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-profile {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #b060ff;
+            background: #fff;
+            margin: 10px auto;
+        }
+
+        .flex-profiles {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .profile-card {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #9340d8;
+            width: 45%;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        h2 { color: #b060ff; text-align: center; border-bottom: 2px dashed #9340d8; padding-bottom: 10px; margin-top: 0; }
+        h3.section-subtitle { text-align: center; color: #AEA8FF; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-bottom: 20px;}
+
+        /* Estilo del reproductor */
+        .video-container-reproductor {
+            background-color: #2c2c44;
+            border: 1px solid rgba(180, 50, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .video-box-wrapper {
+            background-color: #3a3a5a;
+            border: 1px solid rgba(180, 50, 255, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            display: inline-block;
+            width: 90%;
+            max-width: 750px;
+        }
+        .video-box-wrapper h4 {
+            color: #f1c40f;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .video-element-frame {
+            width: 100%;
+            border-radius: 10px;
+            border: 3px solid #b060ff;
+            aspect-ratio: 16/9;
+            background-color: #000;
+        }
+
+        /* TABLAS Y PROMPTS */
+        .prompt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #4a4a6e;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #9340d8;
+        }
+        .prompt-table th, .prompt-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #3a3a5a; }
+        .prompt-table th { background-color: #b060ff; color: white; font-weight: bold; }
+        .prompt-table tr:hover { background-color: #53537c; }
+        
+        .prompt-box {
+            background: #232336; 
+            border-left: 5px solid #b060ff; 
+            padding: 15px; 
+            border-radius: 4px; 
+            margin: 15px 0; 
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+        .prompt-box p {
+            margin: 5px 0;
+            font-style: italic;
+        }
+        
+        .subseccion-ia { background: rgba(0,0,0,0.15); padding: 25px; border-radius: 12px; border: 1px solid #9340d8; margin-bottom: 30px; }
+        .subseccion-ia h4 { color: #AEA8FF; margin-top: 0; border-bottom: 1px solid #b060ff; padding-bottom: 5px; }
+
+        /* MODAL OPTIMIZADO PARA UNA SOLA IMAGEN INTERACTIVA */
+        .modal-container {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.85); 
+            backdrop-filter: blur(5px); 
+            justify-content: center; 
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #3a3a5a; 
+            border: 2px solid #b060ff; 
+            border-radius: 15px; 
+            padding: 25px; 
+            max-width: 650px; 
+            width: 90%; 
+            text-align: center; 
+            box-shadow: 0 0 30px rgba(180, 50, 255, 0.5); 
+            position: relative; 
+            animation: fadeInDown 0.4s;
+            transition: max-width 0.3s ease; /* Permite que se ensanche al ver bloques */
+        }
+        
+        /* Cuando estemos viendo los bloques, hacemos el modal más ancho automáticamente */
+        .modal-content.ver-bloques-wide {
+            max-width: 950px;
+        }
+
+        .modal-close { position: absolute; top: 10px; right: 15px; color: #e0e0e0; font-size: 28px; font-weight: bold; cursor: pointer; transition: color 0.3s; z-index: 10; }
+        .modal-close:hover { color: #b060ff; }
+        
+        .modal-viewer-subtitle {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #AEA8FF;
+            font-size: 1.1rem;
+        }
+
+        .modal-img-wrapper-single {
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 2px solid #9340d8;
+            background-color: #2c2c44;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .modal-img-fluid {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .modal-buttons-container { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 15px; }
+        .btn-download { background-color: #4a4a6e; color: white; border: 2px solid #b060ff; padding: 10px 20px; border-radius: 8px; font-weight: bold; text-decoration: none; cursor: pointer; transition: all 0.3s ease; display: inline-block; }
+        .btn-download:hover { background-color: #b060ff; box-shadow: 0 0 10px rgba(176, 96, 255, 0.5); transform: translateY(-2px); }
+        
+        /* Botón especial para alternar vistas */
+        .btn-toggle-view {
+            background-color: #e67e22;
+            border-color: #d35400;
+            width: 100%;
+            max-width: 300px;
+            margin: 5px auto;
+        }
+        .btn-toggle-view:hover {
+            background-color: #d35400;
+            box-shadow: 0 0 10px rgba(211, 84, 0, 0.5);
+        }
+
+        .text-block-edicion {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(147, 64, 216, 0.3);
+            margin-bottom: 20px;
+        }
+        .text-block-edicion h4 {
+            margin-top: 0;
+            color: #AEA8FF;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="animate__animated animate__fadeIn">Portafolio Digital</h1>
+        <p>Desarrollo de Contenidos Digitales y Multimediales</p>
+        <p>Unidades Tecnológicas de Santander</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a onclick="showSection('seccion-1', 'nav-inicio')" id="nav-inicio">Inicio</a></li>
+            <li>
+                <a id="nav-identidad">Identidad</a>
+                <ul class="dropdown-menu">
+                    <li><a onclick="showSection('seccion-2', 'nav-identidad', this)" class="sub-link">Presentación Personal</a></li>
+                    <li><a onclick="showSection('seccion-3', 'nav-identidad', this)" class="sub-link">Introducción y Objetivos</a></li>
+                </ul>
+            </li>
+            <li>
+                <a id="nav-fases">Fases Proceso</a>
+                <ul class="dropdown-menu">
+                    <li><a onclick="showSection('seccion-4', 'nav-fases', this)" class="sub-link">Fase 1: Fundamentos</a></li>
+                    <li><a onclick="showSection('seccion-5', 'nav-fases', this)" class="sub-link">Fase 2: IA y Programación</a></li>
+                    <li><a onclick="showSection('seccion-6', 'nav-fases', this)" class="sub-link">Fase 3: Scratch</a></li>
+                    <li><a onclick="showSection('seccion-7', 'nav-fases', this)" class="sub-link">Fase 4: App Inventor</a></li>
+                </ul>
+            </li>
+            <li>
+                <a id="nav-cierre">Evaluación y Cierre</a>
+                <ul class="dropdown-menu">
+                    <li><a onclick="showSection('seccion-8', 'nav-cierre', this)" class="sub-link">Reflexiones y Aprendizajes</a></li>
+                    <li><a onclick="showSection('seccion-9', 'nav-cierre', this)" class="sub-link">Conclusiones</a></li>
+                    <li><a onclick="showSection('seccion-10', 'nav-cierre', this)" class="sub-link">Autoevaluación</a></li>
+                    <li><a href="#" id="nav-referencias" onclick="showSection('seccion-11', 'nav-referencias')">Referencias y Herramientas</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section id="seccion-1" class="content-section active animate__animated animate__fadeIn">
+            <h2>Inicio</h2>
+            <h3 class="section-subtitle">Bienvenidos a nuestro Portafolio Digital</h3>
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <p style="font-size: 1.3em; font-style: italic; color: #AEA8FF;">"El diseño no es solo lo que se ve y se siente. El diseño es cómo funciona."</p>
+            </div>
+
+            <div class="flex-profiles">
+                <div class="profile-card">
+                    <img src="avatarjavier.png" alt="Avatar Javier León" class="avatar-profile">
+                    <h3>Javier León</h3>
+                    <p>Tecnologia en Desarrollo de Sistemas Informaticos<br>
+                        4° Semestre
+                    </p>
+                </div>
+                <div class="profile-card">
+                    <img src="avataryisel.png" alt="Avatar Yisel Mayorga" class="avatar-profile">
+                    <h3>Yisel Mayorga</h3>
+                    <p>Tecnologia en Desarrollo de Sistemas Informaticos<br>
+                        4° Semestre
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-block-edicion" style="margin-top: 30px;">
+                <h4>Resumen del Portafolio</h4>
+                <p>Este espacio digital recopila las evidencias de aprendizaje, proyectos y herramientas desarrolladas a lo largo del semestre en la asignatura de Desarrollo de Contenidos Digitales y Multimediales en las Unidades Tecnológicas de Santander. Aquí se evidencia nuestro progreso técnico y conceptual en el uso pedagógico de multimedia, inteligencia artificial y entornos de bloques lógicos.</p>
+            </div>
+        </section>
+
+        <section id="seccion-2" class="content-section animate__animated animate__fadeIn">
+            <h2>Presentación Personal</h2>
+            <h3 class="section-subtitle">Perfil de los Autores</h3>
+
+            <div class="flex-profiles">
+                <div class="profile-card" style="width: 48%;">
+                    <img src="avatarjavier.png" alt="Avatar Javier León" class="avatar-profile">
+                    <h3>Javier León</h3>
+                    <p><strong>Datos Académicos:</strong> Estudiante de Tecnologia en Desarollo de Sistemas Informaticos, 4° Semestre.</p>
+                    <p><strong>Competencias Adquiridas:</strong> Diseño web interactivo, lógica algorítmica en bloques y conceptualización UX/UI.</p>
+                    <p><strong>Expectativas:</strong> Dominar las arquitecturas y flujos de contenido multimedia para proyectos reales de alto impacto.</p>
+                    <p><a href="https://github.com/javivibo" target="_blank" style="color: #AEA8FF; font-weight: bold;">GitHub Personal ↗</a></p>
+                </div>
+
+                <div class="profile-card" style="width: 48%;">
+                    <img src="avataryisel.png" alt="Avatar Yisel Mayorga" class="avatar-profile">
+                    <h3>Yisel Mayorga</h3>
+                    <p><strong>Datos Académicos:</strong> Estudiante de Tecnologia en Desarollo de Sistemas Informaticos, 4° Semestre.</p>
+                    <p><strong>Competencias Adquiridas:</strong> Producción audiovisual educativa, estructuración de prompts eficaces y gestión de bases de datos locales.</p>
+                    <p><strong>Expectativas:</strong> Integrar metodologías creativas y tecnologías disruptivas como la IA dentro de soluciones educativas innovadoras.</p>
+                    <p><a href="#" target="_blank" style="color: #AEA8FF; font-weight: bold;">LinkedIn Personal ↗</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccion-3" class="content-section animate__animated animate__fadeIn">
+            <h2>Introducción y Objetivos</h2>
+            
+            <div class="text-block-edicion">
+                <h4>Descripción del Portafolio y Propósito Pedagógico</h4>
+                <p>El presente portafolio se concibe como una bitácora y una herramienta reflexiva de nuestro proceso de formación interactiva. Su propósito es evidenciar la correcta aplicación de metodologías de diseño y principios cognitivos aplicados a plataformas y contenidos multimedia autónomos.</p>
+            </div>
+
+            <div class="text-block-edicion">
+                <h4>Competencias Desarrolladas</h4>
+                <ul>
+                    <li>Capacidad para estructurar e implementar lógicas multimedia basadas en la Teoría de Mayer.</li>
+                    <li>Habilidad para interactuar de forma precisa con modelos de IA generativa por medio de ingeniería de prompts.</li>
+                    <li>Desarrollo de lógicas computacionales en Scratch y entornos de desarrollo de apps móviles en App Inventor.</li>
+                </ul>
+            </div>
+
+            <div class="text-block-edicion">
+                <h4>Objetivos de Aprendizaje del Semestre</h4>
+                <p><strong>Objetivo General:</strong> Diseñar, programar e integrar contenidos multimediales interactivos y funcionales que den solución a retos técnicos y pedagógicos planteados en clase.</p>
+                <p><strong>Objetivos Específicos:</strong></p>
+                <ul>
+                    <li>Apropiar de forma práctica los principios globales del diseño y licencias de autoría.</li>
+                    <li>Diseñar experiences de aprendizaje personalizadas utilizando herramientas tecnológicas avanzadas.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="seccion-4" class="content-section animate__animated animate__fadeIn">
+            <h2>Fase 1 – Fundamentos y Contenidos</h2>
+            <h3 class="section-subtitle">Principios Multimedia y Evidencias</h3>
+
+            <div class="text-block-edicion">
+                <h4>Reflexión</h4>
+                <p>El diseño de contenidos digitales se rige bajo principios como la Coherencia y la Contigüidad Espacial (Teoría de Mayer). Durante esta fase comprendimos la importancia de la reducción de la carga cognitiva innecesaria en las interfaces interactivas, transformando el rol del programador de un mero ejecutor a un facilitador de experiences de usuario funcionales.</p>
+            </div>
+
+            <div class="video-container-reproductor">
+                <div class="video-box-wrapper">
+                    <h4>👋 Video Educativo Introductorio 👋</h4>
+                    <video class="video-element-frame" controls>
+                        <source src="introduccion.mp4" type="video/mp4">
+                        Tu navegador no soporta el format de video.
+                    </video>
+                </div>
+            </div>
+
+            <div class="recursos-grid">
+                <div class="recurso-card">
+                    <h3>Presentación Javier</h3>
+                    <a href="https://canva.link/dk1xojyuq4tw2w6" target="_blank">
+                        <img src="presentacionjavier.jpeg" alt="Presentación Javier" class="img-evidencia">
+                    </a>
+                    <p>Desarrollo de Contenido Digitales en Canva.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <h3>Presentación Yisel</h3>
+                    <a href="https://drive.google.com/file/d/1Pm6vlgHfKDz43cp2WqFwN38i9KkJM7Ti/view" target="_blank">
+                        <img src="presentacionyisel.jpeg" alt="Presentación Yisel" class="img-evidencia">
+                    </a>
+                    <p>Soporte de presentación en Drive.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <h3>Infografía Interactiva</h3>
+                    <a href="https://canva.link/zlk88j2h38xumok" target="_blank">
+                        <img src="miniaturainfo.jpeg" alt="Infografía" class="img-evidencia">
+                    </a>
+                    <p>Recurso dinámico y visual.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <h3>Matriz de Planeación</h3>
+                    <a href="https://drive.google.com/file/d/1nj9VD4jHAFUQd9GsxXxHceUe8hNKt2M0/view" target="_blank">
+                        <img src="matriz.jpeg" alt="Matriz Word" class="img-evidencia">
+                    </a>
+                    <p>Diseño de Matriz y planificación didáctica.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <h3>IA Generativa: Sostenibilidad</h3>
+                    <a href="https://youtu.be/y2erBv2RkRA" target="_blank">
+                        <img src="miniatura2.png" alt="Evidencia IA" class="img-evidencia">
+                    </a>
+                    <p>Video de apoyo interactivo creado de la mano con herramientas de IA.</p>
+                </div>
+                
+                <div class="recurso-card">
+                    <h3>Mapas Interactivos Verdes</h3>
+                    <a href="https://www.canva.com/design/DAHCuDZiito/view" target="_blank">
+                        <img src="mapasinteractivos.jpeg" alt="Canva Presentación" class="img-evidencia">
+                    </a>
+                    <p>Presentación de sostenibilidad asistida por IA.</p>
+                </div>
+
+                <div class="recurso-card">
+                    <h3>Video Educativo: El Efecto Matilda</h3>
+                    <a href="https://youtu.be/AegbGw4NsX8" target="_blank">
+                        <img src="miniatura.png" alt="Evidencia IA" class="img-evidencia">
+                    </a>
+                    <p>Video de education social sobre la invisibilización de la mujer en la ciencia.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccion-5" class="content-section animate__animated animate__fadeIn">
+            <h2>Fase 2 – IA y Programación</h2>
+            <h3 class="section-subtitle">Ingeniería de Prompts y Recursos Generativos</h3>
+            
+            <div class="subseccion-ia">
+                <h4>Anatomía de un Prompt Efectivo e Inclusión Educativa</h4>
+                <p>Para lograr que una IA asista correctamente en los entornos de personalización del aprendizaje, se estructuró un prompt técnico parametrizado por Roles, Contextos, Instrucciones precisas y Restricciones.</p>
+                
+                <table class="prompt-table">
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Descripción</th>
+                            <th>Aplicación Práctica Realizada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Rol</strong></td><td>Define la personalidad de la IA.</td><td>Docente experto / Diseñador instruccional / Asesor pedagógico de inclusión.</td></tr>
+                        <tr><td><strong>Contexto</strong></td><td>Detalla la situación y audiencia objetivo.</td><td>Estudiantes de primer semestre / Aula inclusiva con estudiantes TDAH.</td></tr>
+                        <tr><td><strong>Tarea</strong></td><td>Instrucción directa de producción.</td><td>Textos explicativos cortos / Guías paso a paso / Talleres con mecánicas lúdicas.</td></tr>
+                        <tr><td><strong>Restricciones</strong></td><td>Límites lógicos y de formato.</td><td>Límite de palabras, instrucciones paso a paso o formatos tabulares rígidos.</td></tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 40px; margin-bottom: 25px;">
+                    <h3 class="section-subtitle" style="background: rgba(180, 50, 255, 0.15);">Evidencias de Co-Creación con IA (Prompts y Resultados)</h3>
+                </div>
+
+                <div class="text-block-edicion" style="margin-bottom: 35px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 15px;">
+                        <h4 style="margin: 0; color: #AEA8FF; font-size: 1.25em;">1. Producción de Textos (Área Informática/Algoritmos) - Google Gemini</h4>
+                        <button onclick="togglePrompt('prompt-1')" class="btn-download" style="padding: 5px 15px; font-size: 0.85em; margin-top: 5px;">Ver Prompt</button>
+                    </div>
+                    <div id="prompt-1" class="prompt-box" style="display: none;">
+                        <p><strong>• Rol:</strong> Actúa como un docente universitario de ingeniería de sistemas experto en pedagogía.</p>
+                        <p><strong>• Contexto:</strong> Estoy diseñando el material didáctico para estudiantes de primer semestre que están aprendiendo lógica de programación.</p>
+                        <p><strong>• Tarea:</strong> Escribe un texto explicativo corto sobre qué es un "bucle o ciclo For" y un resumen con 3 puntos clave de su importancia.</p>
+                        <p><strong>• Formato:</strong> Entrega el resultado dividiendo el texto con un título llamativo y los 3 puntos en una lista con viñetas claras.</p>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px; border: 1px solid rgba(176, 96, 255, 0.3);">
+                        <h4 style="color: #f1c40f; margin-top: 0; font-size: 1.1em;">✨ Resultado del Prompt:</h4>
+                        <h5 style="color: #fff; font-size: 1.2em; margin: 5px 0;">🔄 Dominando el Bucle For: Tu Aliado en la Automatización</h5>
+                        <p style="font-size: 0.95em; line-height: 1.5; margin-bottom: 15px;">Un bucle o ciclo <strong>For</strong> es una estructura de control algorítmica que permite repetir un bloque de instrucciones un número exacto y predeterminado de veces. Imagínalo como un contador automático: tú le dices exactamente dónde empezar, en qué condición detenerse y cómo avanzar en cada paso. Es ideal cuando conoces de antemano el volumen de elementos que necesitas procesar (como recorrer los elementos de una lista o ejecutar una acción exactamente 10 veces).</p>
+                        <ul style="padding-left: 20px; margin-bottom: 0;">
+                            <li><strong>Evita la duplicación de código:</strong> En lugar de escribir diez veces la misma línea de instrucciones, usas un ciclo de tres líneas que lo hace por ti. Tu código se vuelve más limpio y corto.</li>
+                            <li><strong>Automatiza tareas masivas:</strong> Te permite procesar grandes volúmenes de datos de forma idéntica, como enviar un correo de bienvenida a una lista de 500 usuarios nuevos en un segundo.</li>
+                            <li><strong>Optimiza el tiempo y los recursos:</strong> Al escribir menos líneas, reduces errores manuales y facilitas que otros programadores entiendan tu software en el futuro.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-block-edicion" style="margin-bottom: 35px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 15px;">
+                        <h4 style="margin: 0; color: #AEA8FF; font-size: 1.25em;">2. Recursos Visuales (Estructura de Infografía) - Canva IA</h4>
+                        <button onclick="togglePrompt('prompt-2')" class="btn-download" style="padding: 5px 15px; font-size: 0.85em; margin-top: 5px;">Ver Prompt</button>
+                    </div>
+                    <div id="prompt-2" class="prompt-box" style="display: none;">
+                        <p><strong>• Rol:</strong> Actúa como un diseñador instruccional y experto en contenido multimedia.</p>
+                        <p><strong>• Contexto:</strong> Necesito crear una infografía interactiva en Canva para explicar las diferencias entre bases de datos relacionales y no relacionales.</p>
+                        <p><strong>• Tarea:</strong> Genera la estructura paso a paso, los títulos de las secciones y el contenido textual exacto que debe llevar la infografía.</p>
+                        <p><strong>• Formato:</strong> Organiza la respuesta en una estructura jerárquica (Título, Introducción, Sección 1, Sección 2, Conclusión).</p>
+                        <p><strong>• Restricción:</strong> El texto de cada sección debe ser súper corto (máximo 2 líneas) para que quepa visualmente en la infografía.</p>
+                    </div>
+
+                    <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px; border: 1px solid rgba(176, 96, 255, 0.3); text-align: center;">
+                        <h4 style="color: #f1c40f; margin-top: 0; text-align: left; font-size: 1.1em;">✨ Resultado del Prompt:</h4>
+                        <img src="infograciabasededatos.png" alt="Infografía Bases de Datos" class="img-evidencia" style="max-width: 500px; width: 100%; display: block; margin: 15px auto 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                    </div>
+                </div>
+
+                <div class="text-block-edicion" style="margin-bottom: 35px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 15px;">
+                        <h4 style="margin: 0; color: #AEA8FF; font-size: 1.25em;">3. Programación Creativa (Programación de Quiz) - Genially</h4>
+                        <button onclick="togglePrompt('prompt-3')" class="btn-download" style="padding: 5px 15px; font-size: 0.85em; margin-top: 5px;">Ver Prompt</button>
+                    </div>
+                    <div id="prompt-3" class="prompt-box" style="display: none;">
+                        <p>Actúa como un experto en pedagogía y desarrollo de software. Necesito crear un quiz interactivo sobre Fundamentos de programación en Java / Estructuras de control para estudiantes de primer semestre universitario. Este quiz se montará en Genially, por lo que necesito que el contenido esté extremadamente organizado y sea fácil de trasladar a las plantillas de la plataforma. Genera preguntas de opción múltiple con: Enunciado claro, 3 opciones (A, B y C) siendo solo una correcta, indicación de la correcta y un feedback corto tanto para acierto como para error.<br>
+                        <br>
+                         Por favor, genera 5 preguntas de opción múltiple siguiendo estas directrices:<br>
+                         <br>
+1. Estructura de cada pregunta: <br>
+   - Número de pregunta y Enunciado claro.<br>
+   - 3 opciones de respuesta (A, B y C). Solo una debe ser correcta.<br>
+   - Indicación explícita de cuál es la respuesta correcta.<br>
+   - Un botón/texto de feedback corto tanto para el acierto como para el error.<br>
+<br>
+2. Formato de entrega:<br>
+   - Presenta la información en una tabla o en bloques de texto muy limpios.<br>
+<br>
+3. Contenido:<br>
+   - Incluye conceptos clave como variables, tipos de datos, condionales if/else, bucles.</p>
+                    </div>
+
+                    <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px; border: 1px solid rgba(176, 96, 255, 0.3);">
+                        <h4 style="color: #f1c40f; margin-top: 0; margin-bottom: 15px; font-size: 1.1em;">🎮 Resultado del Prompt:</h4>
+                        <div style="width: 100%; position: relative; padding-top: 56.25%;">
+                            <iframe src="https://view.genially.com/6a1d9d388e773960a8c7f4cf" 
+                                    allowtransparency="true" allowfullscreen="true" frameborder="0" 
+                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 10px; border: 2px solid #b060ff; background-color: #000;">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-block-edicion" style="margin-bottom: 25px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 15px;">
+                        <h4 style="margin: 0; color: #AEA8FF; font-size: 1.25em;">4. Personalización del Aprendizaje (Inclusión Escolar - TDAH) - Google Gemini</h4>
+                        <button onclick="togglePrompt('prompt-4')" class="btn-download" style="padding: 5px 15px; font-size: 0.85em; margin-top: 5px;">Ver Prompt</button>
+                    </div>
+
+                    <div id="prompt-4" class="prompt-box" style="display: none;">
+                        <p><strong>• Rol:</strong> Actúa como un asesor pedagógico de inclusión and adaptabilidad escolar.</p>
+                        <p><strong>• Contexto:</strong> En mi clase de desarrollo de software tengo un estudiante con TDAH que se distrae fácilmente con textos largos.</p>
+                        <p><strong>• Tarea:</strong> Diseña un taller práctico de 3 ejercicios sobre condicionales lógicos adaptados a su ritmo.</p>
+                        <p><strong>• Formato:</strong> Los ejercicios deben estar basados en mecánicas de videojuegos que él conozca (como Minecraft o Roblox).</p>
+                        <p><strong>• Restricción:</strong> Las instrucciones de cada ejercicio deben ser de un solo paso a la vez, directas y motivadoras.</p>
+                    </div>
+
+                    <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px; border: 1px solid rgba(176, 96, 255, 0.3);">
+                        <h4 style="color: #f1c40f; margin-top: 0; font-size: 1.1em;">✨ Resultado del Prompt:</h4>
+                        <h5 style="color: #fff; font-size: 1.3em; margin: 10px 0 15px 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Taller Práctico: ¡Programa tus Videojuegos!</h5>
+                        
+                        <div style="margin-bottom: 20px; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 6px; border-left: 3px solid #4caf50;">
+                            <span style="color: #4caf50; font-weight: bold; font-size: 1.05em;">Ejercicio 1: El inventario de Minecraft 📦</span>
+                            <p style="margin: 5px 0; font-size: 0.9em; color: #ccc; font-style: italic;">Mecánica: Evaluar si el jugador tiene espacio para recoger un objeto.</p>
+                            <ul style="list-style-type: none; padding-left: 5px; margin: 8px 0 0 0; line-height: 1.5;">
+                                <li><strong>🟢 Paso 1:</strong> Imagina que tienes 35 bloques de diamante en tu inventario.</li>
+                                <li><strong>🟢 Paso 2:</strong> El límite máximo del inventario es de 64 bloques.</li>
+                                <li><strong>🟢 Paso 3:</strong> Escribe un condicional <code>if</code> que verifique si tus bloques son menores que 64.</li>
+                                <li><strong>🟢 Paso 4:</strong> Si es verdad, muestra en pantalla el mensaje: <em>"¡Puedes recoger más diamantes!"</em>.</li>
+                            </ul>
+                        </div>
+
+                        <div style="margin-bottom: 20px; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 6px; border-left: 3px solid #2196f3;">
+                            <span style="color: #2196f3; font-weight: bold; font-size: 1.05em;">Ejercicio 2: La zona segura de Roblox 🛡️</span>
+                            <p style="margin: 5px 0; font-size: 0.9em; color: #ccc; font-style: italic;">Mecánica: Activar la inmortalidad del avatar al entrar a la base.</p>
+                            <ul style="list-style-type: none; padding-left: 5px; margin: 8px 0 0 0; line-height: 1.5;">
+                                <li><strong>🔵 Paso 1:</strong> Crea una variable llamada <code>en_base</code> and dale el valor <code>True</code> (Verdadero).</li>
+                                <li><strong>🔵 Paso 2:</strong> Escribe un condicional <code>if</code> para revisar si <code>en_base</code> es igual a <code>True</code>.</li>
+                                <li><strong>🔵 Paso 3:</strong> Si se cumple, cambia la variable <code>inmortal</code> a <code>True</code>.</li>
+                                <li><strong>🔵 Paso 4:</strong> Muestra el mensaje: <em>"¡Estás a salvo de los enemigos!"</em>.</li>
+                            </ul>
+                        </div>
+
+                        <div style="margin-bottom: 25px; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 6px; border-left: 3px solid #ff9800;">
+                            <span style="color: #ff9800; font-weight: bold; font-size: 1.05em;">Ejercicio 3: ¡Modo Dios en acción! ⚡</span>
+                            <p style="margin: 5px 0; font-size: 0.9em; color: #ccc; font-style: italic;">Mecánica: Combinar dos condiciones usando el operador lógico AND (Y).</p>
+                            <ul style="list-style-type: none; padding-left: 5px; margin: 8px 0 0 0; line-height: 1.5;">
+                                <li><strong>🟠 Paso 1:</strong> Tienes dos variables: <code>monedas = 100</code> and <code>nivel = 5</code>.</li>
+                                <li><strong>🟠 Paso 2:</strong> Escribe un <code>if</code> que compruebe si tienes 100 monedas AND (Y) si tu nivel es mayor o igual a 5.</li>
+                                <li><strong>🟠 Paso 3:</strong> Si ambas son verdaderas, muestra el mensaje: <em>"¡Modo Dios activado!"</em>.</li>
+                                <li><strong>🟠 Paso 4:</strong> ¡Buen trabajo! Ejecuta tu código y mira cómo se activa tu poder.</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: rgba(156, 39, 176, 0.15); padding: 15px; border-radius: 6px; border: 1px dashed #9c27b0;">
+                            <span style="color: #e040fb; font-weight: bold;">💡 Estrategia de Mediación en el Aula:</span>
+                            <p style="margin: 5px 0 0 0; font-size: 0.95em; line-height: 1.5; color: #e0e0e0;">
+                                Al entregar este material, se sugerirá cubrir visualmente los ejercicios 2 y 3, permitiendo al alumno enfocarse en un único objetivo. Completar secuencialmente cada tarea incrementa los niveles de dopamina y disminuye el riesgo de dispersión por sobrecarga cognitiva.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccion-6" class="content-section animate__animated animate__fadeIn">
+    <h2>Fase 3 – Scratch</h2>
+    <h3 class="section-subtitle">Lógica Algorítmica y Videojuegos Educativos</h3>
+
+    <div class="text-block-edicion">
+        <h4>Concepto de Scratch y Enfoque Pedagógico</h4>
+        <p>Scratch es un entorno de programación visual estructurado por bloques de código. Su importancia pedagógica radica en que permite a los estudiantes asimilar conceptos matemáticos y algorítmicos complejos de forma lúdica y táctil, promoviendo el pensamiento computacional.</p>
+    </div>
+
+    <h2>SCRATCH</h2>
+
+    <div class="video-container-reproductor" style="max-width: 950px; border: 2px solid #AEA8FF; margin-top: 20px;">
+        <div class="video-box-wrapper" style="width: 100%; max-width: 850px; padding: 15px;">
+            <h4 id="titulo-juego-grande" style="color: #AEA8FF; font-size: 1.4rem; margin-bottom: 15px;">🎮 Cargando: Aventura Sistema Solar 🎮</h4>
+            <iframe id="reproductor-scratch-grande" 
+                    src="https://scratch.mit.edu/projects/1299618679/embed" 
+                    allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen 
+                    style="width: 100%; aspect-ratio: 4/3; max-height: 580px; border-radius: 10px; border: 3px solid #AEA8FF; background-color: #000;">
+            </iframe>
+            <div style="margin-top: 20px; text-align: center;">
+                <a id="btn-editar-scratch" href="https://scratch.mit.edu/projects/1299618679" target="_blank" class="btn-download" style="background-color: #b060ff; font-size: 1.1em; padding: 12px 25px; box-shadow: 0 4px 15px rgba(176, 96, 255, 0.4);">
+                    Ver / Editar juego en Scratch ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="recursos-grid">
+        <div class="recurso-card" style="cursor: pointer;" onclick="actualizarReproductorScratch('https://scratch.mit.edu/projects/1299618679/embed', 'Aventura Sistema Solar', 'https://scratch.mit.edu/projects/1299618679')">
+            <h3>Aventura Sistema Solar</h3>
+            <div style="background: rgba(180, 50, 255, 0.2); padding: 5px; border-radius: 6px; color: #fff; font-weight: bold; margin-bottom: 10px;">🕹️ Ejecutar arriba</div>
+            <p>Exploración interactiva del sistema solar.</p>
+        </div>
+
+        <div class="recurso-card" style="cursor: pointer;" onclick="actualizarReproductorScratch('https://scratch.mit.edu/projects/1321782399/embed', 'Cuento Interactivo', 'https://scratch.mit.edu/projects/1321782399')">
+            <h3>Cuento Interactivo</h3>
+            <div style="background: rgba(180, 50, 255, 0.2); padding: 5px; border-radius: 6px; color: #fff; font-weight: bold; margin-bottom: 10px;">🕹️ Ejecutar arriba</div>
+            <p>Videojuego de toma de decisiones ramificado.</p>
+        </div>
+
+        <div class="recurso-card" style="cursor: pointer;" onclick="actualizarReproductorScratch('https://scratch.mit.edu/projects/1327479030/embed', 'Juego de Salto', 'https://scratch.mit.edu/projects/1327479030')">
+            <h3>Juego de Salto</h3>
+            <div style="background: rgba(180, 50, 255, 0.2); padding: 5px; border-radius: 6px; color: #fff; font-weight: bold; margin-bottom: 10px;">🕹️ Ejecutar arriba</div>
+            <p>Nueva experiencia lúdica e interactiva de saltos.</p>
+        </div>
+
+        <div class="recurso-card" style="cursor: pointer;" onclick="actualizarReproductorScratch('https://scratch.mit.edu/projects/1299562662/embed', 'Quiz Matemático', 'https://scratch.mit.edu/projects/1299562662')">
+            <h3>Quiz Matemático</h3>
+            <div style="background: rgba(180, 50, 255, 0.2); padding: 5px; border-radius: 6px; color: #fff; font-weight: bold; margin-bottom: 10px;">🕹️ Ejecutar arriba</div>
+            <p>Mecánica interactiva de preguntas y respuestas matemáticas.</p>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px; background: rgba(0,0,0,0.15); padding: 25px; border-radius: 12px; border: 1px solid #9340d8;">
+        <h3 style="color: #AEA8FF; margin-top: 0; border-bottom: 1px solid #b060ff; padding-bottom: 5px; font-size: 1.4em; text-align: left;">📁 Documentos Adjuntos</h3>
+        <p style="margin-bottom: 20px; font-size: 0.95em; color: #ccc;">A continuación, se comparte el acceso a la documentación y recursos de planificación técnica complementarios de la fase de diseño lógico en Scratch:</p>
+        
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div class="recurso-card" style="width: 100%; max-width: 350px; margin: 0 auto; background-color: #31314d; text-align: center; border-color: #b060ff;">
+                <span style="font-size: 2.5rem; display: block; margin-bottom: 10px;">📄</span>
+                <h4 style="color: #fff; margin: 5px 0 10px 0; font-size: 1.15em;">Marco Teórico Conceptual Scratch</h4>
+                <a href="https://drive.google.com/file/d/1K-8WurlHkZpIwCpRQXENy03UtF7yLUee/view?usp=sharing" target="_blank" class="btn-download" style="font-size: 0.9em; padding: 8px 16px;">
+                    Abrir Documento ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function actualizarReproductorScratch(urlEmbebido, nombreJuego, urlProyectoScratch) {
+            var reproductor = document.getElementById('reproductor-scratch-grande');
+            var titulo = document.getElementById('titulo-juego-grande');
+            var botonEditar = document.getElementById('btn-editar-scratch');
+            
+            if (reproductor) {
+                reproductor.src = urlEmbebido;
+            }
+            if (titulo) {
+                titulo.innerHTML = "🎮 Jugando ahora: " + nombreJuego + " 🎮";
+            }
+            if (botonEditar) {
+                botonEditar.href = urlProyectoScratch;
+            }
+        }
+    </script>
+</section>
+
+        <section id="seccion-7" class="content-section animate__animated animate__fadeIn">
+            <h2>Fase 4 – App Inventor</h2>
+            <h3 class="section-subtitle">Desarrollo de Software Móvil y Persistencia</h3>
+
+            <div class="text-block-edicion">
+                <h4>Estructura de Bloques y Lógica Móvil</h4>
+                <p>MIT App Inventor permite compilar aplicaciones nativas para Android mediante programación visual por bloques. A lo largo de esta fase abordamos la persistencia local de datos en memoria sólida a través del componente TinyDB, la estructuración de vectores dinámicos indexados para listas y los flujos seguros para la autenticación y validación lógica de credenciales de usuario.</p>
+            </div>
+
+            <h3 style="color: #b060ff; font-size: 1.5rem; margin-top: 20px;">📱 Prototipos Ejecutables (.apk y .aia)</h3>
+
+            <div class="recursos-grid">
+                <div class="recurso-card" style="cursor: pointer;" onclick="openAppModal('imgapp/brujulaext.jpeg', 'imgapp/bloquesappbrujula.png', 'descargas/brujula.apk', 'descargas/brujula.aia', 'Aplicación Brújula')">
+                    <h3>Aplicación Brújula</h3>
+                    <div style="background: rgba(180, 50, 255, 0.15); padding: 5px; border-radius: 6px; color: #AEA8FF; font-weight: bold; margin-bottom: 10px;">🔍 Ver detalles y descargas</div>
+                    <img src="imgapp/brujula.jpeg" alt="Brújula" class="img-evidencia">
+                    <p>Cálculo de orientación mediante sensores de hardware.</p>
+                </div>
+
+                <div class="recurso-card" style="cursor: pointer;" onclick="openAppModal('imgapp/app1ext.jpeg', 'imgapp/bloquesapp1.png', 'descargas/app1.apk', 'descargas/app1.aia', 'Registro de Lista')">
+                    <h3>Registro de Lista</h3>
+                    <div style="background: rgba(180, 50, 255, 0.15); padding: 5px; border-radius: 6px; color: #AEA8FF; font-weight: bold; margin-bottom: 10px;">🔍 Ver detalles y descargas</div>
+                    <img src="imgapp/app1.jpeg" alt="App 1" class="img-evidencia">
+                    <p>Estructuración de vectores e índices en pantallas dinámicas.</p>
+                </div>
+
+                <div class="recurso-card" style="cursor: pointer;" onclick="openAppModal('imgapp/app2ext.jpeg', 'imgapp/bloquesapp2.png', 'descargas/app2.apk', 'descargas/app2.aia', 'TinyDB Base de Datos')">
+                    <h3>TinyDB Base de Datos</h3>
+                    <div style="background: rgba(180, 50, 255, 0.15); padding: 5px; border-radius: 6px; color: #AEA8FF; font-weight: bold; margin-bottom: 10px;">🔍 Ver detalles y descargas</div>
+                    <img src="imgapp/app2.jpeg" alt="App 2" class="img-evidencia">
+                    <p>Persistencia y almacenamiento de datos local.</p>
+                </div>
+
+                <div class="recurso-card" style="cursor: pointer;" onclick="openAppModal('imgapp/app3ext.jpeg', 'imgapp/bloquesapp3.png', 'descargas/app3.apk', 'descargas/app3.aia', 'Login y Registro')">
+                    <h3>Login y Registro</h3>
+                    <div style="background: rgba(180, 50, 255, 0.15); padding: 5px; border-radius: 6px; color: #AEA8FF; font-weight: bold; margin-bottom: 10px;">🔍 Ver detalles y descargas</div>
+                    <img src="imgapp/app3.jpeg" alt="App 3" class="img-evidencia">
+                    <p>Flujo seguro de validación de credenciales.</p>
+                </div>
+
+                <div class="recurso-card" style="cursor: pointer;" onclick="openAppModal('imgapp/app4ext.jpeg', 'imgapp/bloquesapp4.png', 'descargas/app4.apk', 'descargas/app4.aia', 'CRUD Completo')">
+                    <h3>CRUD Completo</h3>
+                    <div style="background: rgba(180, 50, 255, 0.15); padding: 5px; border-radius: 6px; color: #AEA8FF; font-weight: bold; margin-bottom: 10px;">🔍 Ver detalles y descargas</div>
+                    <img src="imgapp/app4.jpeg" alt="App 4" class="img-evidencia">
+                    <p>Buscar, Registrar, Modificar y Eliminar registros en base de datos.</p>
+                </div>
+
+                <div class="recurso-card" style="cursor: pointer;" onclick="openAppModal('imgapp/appsonidoext.jpeg', 'imgapp/bloquesappsonido.png', 'descargas/appsonido.apk', 'descargas/appsonido.aia', 'App Canciones')">
+                    <h3>App Canciones</h3>
+                    <div style="background: rgba(180, 50, 255, 0.15); padding: 5px; border-radius: 6px; color: #AEA8FF; font-weight: bold; margin-bottom: 10px;">🔍 Ver detalles y descargas</div>
+                    <img src="imgapp/appsonido.jpeg" alt="App Canciones" class="img-evidencia">
+                    <p>Reproducir Canciones a travez de botones.</p>
+                </div>
+
+                <div class="recurso-card" style="cursor: pointer;" onclick="openAppModal('imgapp/appcolorext.jpeg', 'imgapp/bloquesappcolor.png', 'descargas/appcolor.apk', 'descargas/appcolor.aia', 'App Colores')">
+                    <h3>App Colores</h3>
+                    <div style="background: rgba(180, 50, 255, 0.15); padding: 5px; border-radius: 6px; color: #AEA8FF; font-weight: bold; margin-bottom: 10px;">🔍 Ver detalles y descargas</div>
+                    <img src="imgapp/appcolor.jpeg" alt="App 4" class="img-evidencia">
+                    <p>Cambia de colores a travez de un boton.</p>
+                </div>
+
+                <div class="recurso-card" style="cursor: pointer;" onclick="openAppModal('imgapp/appquizext.jpeg', 'imgapp/bloquesappquiz.png', 'https://drive.google.com/file/d/1TvVyL_AzJLUCN6nb3R62llqtMsNEHKmu/view?usp=sharing', 'App Quiz')">
+                    <h3>App Educativa</h3>
+                    <div style="background: rgba(180, 50, 255, 0.15); padding: 5px; border-radius: 6px; color: #AEA8FF; font-weight: bold; margin-bottom: 10px;">🔍 Ver detalles y descargas</div>
+                    <img src="imgapp/appquiz.jpeg" alt="App Quiz" class="img-evidencia">
+                    <p>Quiz de 5 preguntas sobre programacion.</p>
+                </div>
+            </div>
+            <div style="margin-top: 40px; background: rgba(0,0,0,0.15); padding: 25px; border-radius: 12px; border: 1px solid #9340d8; width: 100%; box-sizing: border-box; clear: both;">
+    <h3 style="color: #AEA8FF; margin-top: 0; border-bottom: 1px solid #b060ff; padding-bottom: 5px; font-size: 1.4em; text-align: left;">📁 Documentos Adjuntos</h3>
+    <p style="margin-bottom: 20px; font-size: 0.95em; color: #ccc; text-align: left;">A continuación, se comparte el acceso a la documentación y recursos de planificación técnica complementarios de la fase de diseño móvil en MIT App Inventor:</p>
+    
+    <div style="display: flex; flex-direction: column; gap: 15px; width: 100%;">
+
+        <div style="background-color: #31314d; border: 2px solid #b060ff; border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; width: 100%; box-sizing: border-box;">
+            <div style="display: flex; align-items: center; gap: 20px; flex: 1; min-width: 280px;">
+                <span style="font-size: 3rem; line-height: 1;">📄</span>
+                <div style="text-align: left;">
+                    <h4 style="color: #fff; margin: 0 0 5px 0; font-size: 1.25em;">Marco Teórico Conceptual App Inventor</h4>
+                    <p style="font-size: 0.9em; color: #b5b5d1; margin: 0;">Guía y fundamentos sobre lógica orientada a eventos para dispositivos móviles.</p>
+                </div>
+            </div>
+            <div style="min-width: 160px; text-align: right;">
+                <a href="https://drive.google.com/file/d/1bT99Dk_2KGJ-4vie9X6WvP7NOReHHcnF/view?usp=sharing" target="_blank" class="btn-download" style="font-size: 1em; padding: 12px 24px; white-space: nowrap; display: inline-block; text-align: center;">
+                    Abrir Documento ↗
+                </a>
+            </div>
+        </div>
+
+        <div style="background-color: #31314d; border: 2px solid #b060ff; border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; width: 100%; box-sizing: border-box;">
+            <div style="display: flex; align-items: center; gap: 20px; flex: 1; min-width: 280px;">
+                <span style="font-size: 3rem; line-height: 1;">📄</span>
+                <div style="text-align: left;">
+                    <h4 style="color: #fff; margin: 0 0 5px 0; font-size: 1.25em;">Ejercicios App Inventor</h4>
+                    <p style="font-size: 0.9em; color: #b5b5d1; margin: 0;">Especificaciones de como se realizaron las aplicaciones.</p>
+                </div>
+            </div>
+            <div style="min-width: 160px; text-align: right;">
+                <a href="https://drive.google.com/file/d/1MBWK7-tpKijbHM3zPjbkY_AG07T8CDkF/view?usp=sharing" target="_blank" class="btn-download" style="font-size: 1em; padding: 12px 24px; white-space: nowrap; display: inline-block; text-align: center;">
+                    Abrir Documento ↗
+                </a>
+            </div>
+        </div>
+
+        <div style="background-color: #31314d; border: 2px solid #b060ff; border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; width: 100%; box-sizing: border-box;">
+            <div style="display: flex; align-items: center; gap: 20px; flex: 1; min-width: 280px;">
+                <span style="font-size: 3rem; line-height: 1;">📄</span>
+                <div style="text-align: left;">
+                    <h4 style="color: #fff; margin: 0 0 5px 0; font-size: 1.25em;">App Educativa.</h4>
+                    <p style="font-size: 0.9em; color: #b5b5d1; margin: 0;">Detalles de realizacion de la aplicacion educativa.</p>
+                </div>
+            </div>
+            <div style="min-width: 160px; text-align: right;">
+                <a href="https://drive.google.com/file/d/13u6A7YGUTM3R-Ze7S1K01W8HdxxXoldw/view?usp=sharing" target="_blank" class="btn-download" style="font-size: 1em; padding: 12px 24px; white-space: nowrap; display: inline-block; text-align: center;">
+                    Abrir Documento ↗
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+        <section id="seccion-8" class="content-section animate__animated animate__fadeIn">
+            <h2>Reflexiones y Aprendizajes</h2>
+            
+            <div class="text-block-edicion">
+                <h4>Reflexión Crítica por Fases</h4>
+                <p><strong>Fase 1 y 2:</strong> Nos obligó a deconstruir la forma tradicional de crear interfaces. La ingeniería de prompts demostró que la inteligencia artificial no reemplaza la creatividad, sino que exige una mayor claridad lógica del programador humano.</p>
+                <p><strong>Fase 3 y 4:</strong> La transición a lenguajes visuales por bloques como Scratch y App Inventor consolidó nuestro entendimiento de flujos, variables globales y el control estructurado de eventos asíncronos.</p>
+            </div>
+
+            <div class="text-block-edicion">
+                <h4>Dificultades Superadas y Conexión Profesional</h4>
+                <p>El mayor reto técnico fue la persistencia e indexación de listas en App Inventor mediante `TinyDB`. El proceso fue superado gracias al diseño riguroso de diagramas de flujo lógicos y pruebas de escritorio iterativas. Estas habilidades se conectan de forma directa con nuestro futuro perfil como desarrolladores frontend eficientes y arquitectos de contenido digital estructurado.</p>
+            </div>
+        </section>
+
+        <section id="seccion-9" class="content-section animate__animated animate__fadeIn">
+            <h2>Conclusiones</h2>
+            
+            <div class="text-block-edicion">
+                <h4>Síntesis del Proceso Formativo</h4>
+                <p>El desarrollo de este portafolio digital marca el cierre de un ciclo de aprendizaje robusto. Logramos interconectar con éxito las bases del diseño UX y los principios cognitivos multimedia con la ejecución técnica en código y entornos de desarrollo de software lógico.</p>
+            </div>
+
+            <div class="text-block-edicion">
+                <h4>Competencias Consolidadas y Propuesta de Mejora</h4>
+                <p>Consolidamos destrezas en control de interfaces, consumo de recursos embebidos, programación en bloques y orquestación asistida por IA. Como propuesta de mejora a futuro, planteamos migrar estas aplicaciones a entornos de desarrollo híbridos con código nativo (como Flutter o React Native) para robustecer el rendimiento y la escalabilidad de los productos.</p>
+            </div>
+        </section>
+
+        <section id="seccion-10" class="content-section animate__animated animate__fadeIn">
+            <h2>Autoevaluación</h2>
+            
+            <div class="text-block-edicion">
+                <h4>¿Qué Aprendí? (Cualitativo / Cuantitativo)</h4>
+                <p>Aprendimos a estructurar lógicas ordenadas de trabajo. Cuantitativamente, logramos finalizar 5 juegos interactivos en Scratch y 5 módulos funcionales de software móvil. Cualitativamente, desarrollamos un criterio crítico para el diseño accesible.</p>
+            </div>
+
+            <div class="text-block-edicion">
+                <h4>¿Qué Mejoraría?</h4>
+                <p>Mejoraríamos la gestión de tiempos iniciales en las fases de pre-producción de activos digitales para destinar más tiempo a optimizaciones de diseño estético avanzado.</p>
+            </div>
+
+            <div class="text-block-edicion">
+                <h4>¿Cómo aplico esto en mi vida profesional?</h4>
+                <p>La capacidad de estructurar software modularmente y automatizar tareas conceptuales mediante prompts nos posiciona un paso adelante en el mercado laboral contemporáneo de la industria del desarrollo interactivo.</p>
+            </div>
+        </section>
+
+        <section id="seccion-11" class="content-section animate__animated animate__fadeIn">
+    <h2>Referencias y Uso de IA</h2>
+
+    <div style="background: rgba(0,0,0,0.2); padding: 25px; border-radius: 12px; border-left: 5px solid #b060ff; margin-bottom: 20px;">
+        <h3 style="color: #b060ff; margin-top: 0;">IAs Utilizadas</h3>
+        <ul style="color: #e0e0e0; list-style-type: square;">
+            <li><strong>NotebookLM:</strong> Plataforma de inteligencia artificial utilizada para el análisis conceptual de fuentes informativas y la generación automatizada de videos educativos.</li>
+            <li><strong>Gemini / ChatGPT:</strong> Herramientas de IA generativa implementadas de forma consciente y ética como asistentes virtuales para la depuración de código, optimización de la estructura responsiva del sitio y síntesis de marcos pedagógicos.</li>
+            <li><strong>Claude:</strong> Asistente avanzado de inteligencia artificial utilizado para la optimización de algoritmos, revisión de la lógica de bloques y estructuración responsiva del portafolio.</li>
+        </ul>
+    </div>
+
+    <div style="background: rgba(0,0,0,0.2); padding: 25px; border-radius: 12px; border-left: 5px solid #AEA8FF; margin-bottom: 20px;">
+        <h3 style="color: #AEA8FF; margin-top: 0;">Herramientas Digitales</h3>
+        <ul style="color: #e0e0e0; list-style-type: square;">
+            <li><strong>Scratch:</strong> Plataforma utilizada para el diseño y desarrollo del entorno lúdico e historias interactivas.</li>
+            <li><strong>MIT App Inventor:</strong> Entorno de desarrollo para la programación y creación de las aplicaciones móviles complementarias.</li>
+            <li><strong>Sublime Text:</strong> Entorno de desarrollo local para la programación estructurada del portafolio en HTML5 y CSS3.</li>
+            <li><strong>GitHub:</strong> Plataforma de alojamiento en la nube utilizada para el control de versiones y almacenamiento seguro del código fuente.</li>
+            <li><strong>Google Drive:</strong> Espacio de almacenamiento en la nube y organización para el alojamiento de los recursos digitales complementarios.</li>
+            <li><strong>Canva:</strong> Herramienta de diseño gráfico utilizada para la diagramación de la infografía interactiva y las portadas de video.</li>
+            <li><strong>Genially:</strong> Software en línea para el desarrollo de quizzes dinámicos y presentaciones pedagógicas interactivas.</li>
+            <li><strong>DaVinci Resolve:</strong> Editor profesional de video utilizado para el montaje, edición y postproducción de los contenidos audiovisuales del proyecto.</li>
+            <li><strong>YouTube Studio:</strong> Plataforma para la gestión del contenido audiovisual, análisis de estadísticas y configuración de licencias.</li>
+            <li><strong>Animate.css:</strong> Librería externa de diseño para la incorporación de transiciones y animaciones visuales fluidas en el sitio web.</li>
+        </ul>
+    </div>
+
+    <div style="background: rgba(0,0,0,0.2); padding: 25px; border-radius: 12px; border-left: 5px solid #9340d8;">
+        <h3 style="color: #9340d8; margin-top: 0;">Fuentes y Licenciamiento</h3>
+        <p>Los recursos presentados cumplen con las normativas vigentes de propiedad intelectual:</p>
+        <ul style="color: #e0e0e0;">
+            <li>Mayer, R. E. (2005). <em>The Cambridge Handbook of Multimedia Learning</em>. Cambridge University Press.</li>
+            <li>Licencias de YouTube: Todos los videos cuentan con <strong>Licencia Estándar de YouTube</strong> con permiso de incorporación (embed) habilitado de forma pública.</li>
+            <li>Imágenes de autoría propia: Capturas de pantalla, flujos lógicos y evidencias técnicas recolectadas de manera directa durante las sesiones de clase.</li>
+        </ul>
+    </div>
+</section>
+
+
+    </main>
+
+    <div id="appModal" class="modal-container">
+        <div class="modal-content" id="modalContentBox">
+            <span class="modal-close" onclick="closeAppModal()">&times;</span>
+            <h3 id="modalTitle" style="color: #AEA8FF; margin-top: 0; margin-bottom: 5px; font-size: 1.6rem;">Aplicación</h3>
+            <p id="modalSubtitle" class="modal-viewer-subtitle">📱 Vista de Interfaz</p>
+            
+            <div class="modal-img-wrapper-single">
+                <img id="modalImgMain" src="" alt="Recurso de la aplicación" class="modal-img-fluid">
+            </div>
+
+            <button id="btnToggleView" class="btn-download btn-toggle-view" onclick="toggleAppImageMode()">🧩 Ver código de bloques</button>
+            
+            <div class="modal-buttons-container">
+                <a id="btnApk" href="#" download class="btn-download">Descargar .apk</a>
+                <a id="btnAia" href="#" download class="btn-download">Descargar .aia</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales para recordar las rutas del elemento activo en el modal
+        let currentImgInterfaz = '';
+        let currentImgBloques = '';
+        let isShowingBlocks = false;
+
+        function showSection(sectionId, mainNavId, subElement = null) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const mainLinks = document.querySelectorAll('nav ul li a');
+            mainLinks.forEach(link => link.classList.remove('active'));
+
+            const subLinks = document.querySelectorAll('.sub-link');
+            subLinks.forEach(sub => sub.classList.remove('active-sub'));
+
+            const activeSection = document.getElementById(sectionId);
+            if(activeSection) activeSection.classList.add('active');
+
+            const parentNav = document.getElementById(mainNavId);
+            if(parentNav) parentNav.classList.add('active');
+
+            if(subElement) subElement.classList.add('active-sub');
+        }
+        
+        function cargarJuegoGrande(embedUrl, nombreJuego, urlOriginal) {
+            document.getElementById('iframe-scratch-principal').src = embedUrl;
+            document.getElementById('titulo-reproductor-scratch').innerText = '🕹️ Juego en Ejecución Directa: ' + nombreJuego + ' 🕹️';
+            document.getElementById('btn-enlace-scratch').href = urlOriginal;
+        }
+
+        // Abrir modal configurando la vista inicial (Siempre inicia en la Interfaz)
+        function openAppModal(imgAppSrc, imgBloquesSrc, apkLink, aiaLink, titleText) {
+            currentImgInterfaz = imgAppSrc;
+            currentImgBloques = imgBloquesSrc;
+            isShowingBlocks = false;
+
+            document.getElementById('modalTitle').innerText = titleText;
+            document.getElementById('modalSubtitle').innerText = "📱 Vista de Interfaz";
+            document.getElementById('modalImgMain').src = currentImgInterfaz;
+            document.getElementById('btnApk').href = apkLink;
+            document.getElementById('btnAia').href = aiaLink;
+            
+            // Restablecer estilos de interfaz por defecto (más angosto)
+            const contentBox = document.getElementById('modalContentBox');
+            contentBox.classList.remove('ver-bloques-wide');
+            document.getElementById('btnToggleView').innerText = "🧩 Ver código de bloques";
+
+            document.getElementById('appModal').style.display = 'flex';
+        }
+
+        // Función interactiva para alternar entre Interfaz y Bloques en la misma caja
+        function toggleAppImageMode() {
+            const imgElement = document.getElementById('modalImgMain');
+            const subtitleElement = document.getElementById('modalSubtitle');
+            const btnToggle = document.getElementById('btnToggleView');
+            const contentBox = document.getElementById('modalContentBox');
+
+            if (!isShowingBlocks) {
+                // Cambiar a vista de Bloques de código
+                imgElement.src = currentImgBloques;
+                subtitleElement.innerText = "🧩 Código de Bloques (MIT App Inventor)";
+                btnToggle.innerText = "📱 Volver a la interfaz";
+                contentBox.classList.add('ver-bloques-wide'); // Se ensancha orgánicamente para que los bloques se lean bien
+                isShowingBlocks = true;
+            } else {
+                // Volver a vista de Interfaz móvil
+                imgElement.src = currentImgInterfaz;
+                subtitleElement.innerText = "📱 Vista de Interfaz";
+                btnToggle.innerText = "🧩 Ver código de bloques";
+                contentBox.classList.remove('ver-bloques-wide'); // Regresa a su tamaño estilizado móvil
+                isShowingBlocks = false;
+            }
+        }
+
+        function closeAppModal() {
+            document.getElementById('appModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('appModal');
+            if (event.target == modal) modal.style.display = 'none';
+        }
+
+        function togglePrompt(promptId) {
+            const promptBox = document.getElementById(promptId);
+            if (promptBox.style.display === "none" || promptBox.style.display === "") {
+                promptBox.style.display = "block";
+            } else {
+                promptBox.style.display = "none";
+            }
+        }
+
+        window.onload = function() {
+            showSection('seccion-1', 'nav-inicio');
+        };
+    </script>
+
+</body>
+</html>
